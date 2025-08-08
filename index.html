@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReferMax - Premium Referral Programs</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body data-theme="dark">
+    <!-- Starry Particles Background -->
+    <div id="particles-container">
+        <canvas id="particles-canvas"></canvas>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2>Refer<span class="brand-accent">Max</span></h2>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="#programs" class="nav-link">Programs</a>
+                <a href="#categories" class="nav-link">Categories</a>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+                <a href="#" class="nav-link" onclick="openCouponsModal()">Coupons</a>
+                <a href="#" class="nav-link" onclick="openAboutModal()">About</a>
+                <button class="theme-toggle" id="theme-toggle">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">Maximize Your Earnings with <span class="title-accent">Premium Referral Programs</span></h1>
+                <p class="hero-subtitle">Discover the most rewarding referral opportunities from India's top brands. Start earning up to ₹10,000 per referral today.</p>
+                <button class="cta-button" onclick="document.getElementById('programs').scrollIntoView({behavior: 'smooth'})">
+                    Explore Programs
+                    <span class="button-arrow">→</span>
+                </button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">15+</span>
+                    <span class="stat-label">Programs</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">₹10K</span>
+                    <span class="stat-label">Max Earning</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">85%</span>
+                    <span class="stat-label">Success Rate</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section with Toggle -->
+    <section id="programs" class="programs">
+        <div class="programs-container">
+            <!-- Section Toggle Header -->
+            <div class="section-toggle-header">
+                <div class="toggle-buttons">
+                    <button class="toggle-btn active" id="programs-toggle" data-section="programs">
+                        <span class="toggle-icon">📱</span>
+                        <span class="toggle-text">Featured Programs</span>
+                        <span class="toggle-count">15+</span>
+                    </button>
+                    <button class="toggle-btn" id="coupons-toggle" data-section="coupons">
+                        <span class="toggle-icon">🎫</span>
+                        <span class="toggle-text">Exclusive Coupons</span>
+                        <span class="toggle-badge">Coming Soon</span>
+                    </button>
+                </div>
+                <p class="toggle-subtitle" id="toggle-subtitle">Handpicked high-paying referral opportunities</p>
+            </div>
+
+            <!-- Programs Content -->
+            <div id="programs-content" class="section-content active">
+                <!-- Categories Section - Inline with Programs -->
+                <div id="categories" class="categories-inline">
+                    <div class="categories-container">
+                        <div class="section-header-small">
+                            <h3 class="section-title-small">Browse by Category</h3>
+                            <p class="section-subtitle-small">Find programs that match your interests</p>
+                        </div>
+                        <div class="category-filters">
+                            <button class="filter-btn active" data-category="all">All Programs</button>
+                            <button class="filter-btn" data-category="Finance">Finance</button>
+                            <button class="filter-btn" data-category="E-commerce">E-commerce</button>
+                            <button class="filter-btn" data-category="Gaming">Gaming</button>
+                            <button class="filter-btn" data-category="Food & Delivery">Food & Delivery</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="programs-info">
+                    <span class="showing-info" id="showing-info">Showing 1-12 of 15 programs</span>
+                </div>
+
+                <div class="programs-grid" id="programs-grid">
+                    <!-- Programs will be populated by JavaScript -->
+                </div>
+
+                <!-- Pagination Controls -->
+                <div class="pagination-container" id="pagination-container">
+                    <div class="pagination-info">
+                        <span class="page-info" id="page-info">Page 1 of 2</span>
+                    </div>
+                    <div class="pagination-controls">
+                        <button class="pagination-btn prev-btn" id="prev-btn" disabled>
+                            <span class="btn-icon">←</span>
+                            <span class="btn-text">Previous</span>
+                        </button>
+                        <div class="page-numbers" id="page-numbers">
+                            <!-- Page numbers will be generated by JavaScript -->
+                        </div>
+                        <button class="pagination-btn next-btn" id="next-btn">
+                            <span class="btn-text">Next</span>
+                            <span class="btn-icon">→</span>
+                        </button>
+                    </div>
+                    <div class="pagination-summary">
+                        <select class="items-per-page" id="items-per-page">
+                            <option value="6">6 per page</option>
+                            <option value="9">9 per page</option>
+                            <option value="12" selected>12 per page</option>
+                            <option value="15">15 per page</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coupons Content -->
+            <div id="coupons-content" class="section-content">
+                <div class="coupons-intro">
+                    <div class="coming-soon-banner-main">
+                        <div class="coming-soon-icon-main">🚀</div>
+                        <h3 class="coming-soon-title-main">Exclusive Coupons Coming Soon!</h3>
+                        <p class="coming-soon-subtitle-main">Touch the cards below to reveal amazing discount offers for each app</p>
+                    </div>
+                </div>
+
+                <div class="coupons-grid" id="coupons-grid">
+                    <!-- Coupon cards will be populated by JavaScript -->
+                </div>
+
+                <div class="notify-section-main">
+                    <h4>🔔 Get Notified When Coupons Launch</h4>
+                    <p>Be the first to access exclusive discount codes and promo offers!</p>
+                    <div class="notify-form-main">
+                        <input type="email" placeholder="Enter your email address" class="notify-input-main">
+                        <button class="notify-btn-main">Notify Me</button>
+                    </div>
+                    <p class="notify-disclaimer-main">We'll only send you the best deals. No spam, promise! 🤝</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="how-it-works-container">
+            <div class="section-header">
+                <h2 class="section-title">How It Works</h2>
+                <p class="section-subtitle">Start earning in 4 simple steps</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">Browse Programs</h3>
+                    <p class="step-description">Explore our curated list of premium referral programs</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">Get Your Link</h3>
+                    <p class="step-description">Sign up for programs and get your unique referral links</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">Share & Earn</h3>
+                    <p class="step-description">Share with friends and family to start earning rewards</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <h3 class="step-title">Track Earnings</h3>
+                    <p class="step-description">Monitor your referrals and track your growing earnings</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Refer<span class="brand-accent">Max</span></h3>
+                    <p>Your gateway to premium referral opportunities</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#programs">Programs</a>
+                    <a href="#categories">Categories</a>
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="#" onclick="openCouponsModal()">Coupons</a>
+                    <a href="#" onclick="openAboutModal()">About</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ReferMax. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal for Referral Links -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-title">Referral Link</h3>
+                <button class="modal-close" id="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="link-container">
+                    <input type="text" class="referral-input" id="modal-referral-input" readonly>
+                    <button class="copy-btn" id="modal-copy-btn">Copy Link</button>
+                </div>
+                <p class="app-description" id="modal-description"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Coupons Modal (Left Slide) -->
+    <div class="coupons-modal-overlay" id="coupons-modal-overlay">
+        <div class="coupons-modal-content" id="coupons-modal-content">
+            <div class="coupons-modal-header">
+                <h2 class="coupons-modal-title">🎫 Exclusive Coupons</h2>
+                <button class="coupons-modal-close" id="coupons-modal-close">&times;</button>
+            </div>
+            <div class="coupons-modal-body">
+                <div class="coming-soon-banner">
+                    <div class="coming-soon-icon">🚀</div>
+                    <h3 class="coming-soon-title">Coming Soon!</h3>
+                    <p class="coming-soon-subtitle">Exclusive discount coupons and promo codes</p>
+                </div>
+
+                <div class="coupons-preview">
+                    <h4 class="preview-title">📱 What's Coming:</h4>
+
+                    <div class="app-coupon-list">
+                        <div class="app-coupon-item">
+                            <div class="app-coupon-logo" style="background-color: #22C55E">G</div>
+                            <div class="app-coupon-info">
+                                <h5>GroMo</h5>
+                                <p>Exclusive signup bonus codes</p>
+                            </div>
+                            <div class="coupon-badge">Soon</div>
+                        </div>
+
+                        <div class="app-coupon-item">
+                            <div class="app-coupon-logo" style="background-color: #8B5CF6">U</div>
+                            <div class="app-coupon-info">
+                                <h5>Upstox</h5>
+                                <p>Free brokerage coupons</p>
+                            </div>
+                            <div class="coupon-badge">Soon</div>
+                        </div>
+
+                        <div class="app-coupon-item">
+                            <div class="app-coupon-logo" style="background-color: #000000">C</div>
+                            <div class="app-coupon-info">
+                                <h5>CRED</h5>
+                                <p>Premium membership codes</p>
+                            </div>
+                            <div class="coupon-badge">Soon</div>
+                        </div>
+
+                        <div class="app-coupon-item">
+                            <div class="app-coupon-logo" style="background-color: #00D09C">G</div>
+                            <div class="app-coupon-info">
+                                <h5>Groww</h5>
+                                <p>Investment bonus codes</p>
+                            </div>
+                            <div class="coupon-badge">Soon</div>
+                        </div>
+
+                        <div class="app-coupon-item">
+                            <div class="app-coupon-logo" style="background-color: #E91E63">M</div>
+                            <div class="app-coupon-info">
+                                <h5>Meesho</h5>
+                                <p>Shopping discount codes</p>
+                            </div>
+                            <div class="coupon-badge">Soon</div>
+                        </div>
+
+                        <div class="app-coupon-item">
+                            <div class="app-coupon-logo" style="background-color: #FF9900">A</div>
+                            <div class="app-coupon-info">
+                                <h5>Amazon Pay</h5>
+                                <p>Cashback promo codes</p>
+                            </div>
+                            <div class="coupon-badge">Soon</div>
+                        </div>
+
+                        <div class="app-coupon-item">
+                            <div class="app-coupon-logo" style="background-color: #FC8019">S</div>
+                            <div class="app-coupon-info">
+                                <h5>Swiggy</h5>
+                            </div>
+                            <div class="coupon-badge">Soon</div>
+                        </div>
+
+                        <div class="app-coupon-item">
+                            <div class="app-coupon-logo" style="background-color: #E23744">Z</div>
+                            <div class="app-coupon-info">
+                                <h5>Zomato</h5>
+                                <p>Restaurant discount codes</p>
+                            </div>
+                            <div class="coupon-badge">Soon</div>
+                        </div>
+                    </div>
+
+                    <div class="features-preview">
+                        <h4 class="features-title">✨ Features Coming:</h4>
+                        <div class="feature-list">
+                            <div class="feature-item">
+                                <span class="feature-icon">💰</span>
+                                <span class="feature-text">Exclusive discount codes</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">🎯</span>
+                                <span class="feature-text">Personalized offers</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">⏰</span>
+                                <span class="feature-text">Limited time deals</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">🔔</span>
+                                <span class="feature-text">Instant notifications</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">📊</span>
+                                <span class="feature-text">Savings tracker</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="notify-section">
+                        <h4>🔔 Get Notified</h4>
+                        <p>Be the first to know when exclusive coupons are available!</p>
+                        <div class="notify-form">
+                            <input type="email" placeholder="Enter your email" class="notify-input">
+                            <button class="notify-btn">Notify Me</button>
+                        </div>
+                        <p class="notify-disclaimer">We'll only send you the best deals. No spam, promise! 🤝</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Modal (Right Slide) -->
+    <div class="about-modal-overlay" id="about-modal-overlay">
+        <div class="about-modal-content" id="about-modal-content">
+            <div class="about-modal-header">
+                <h2 class="about-modal-title">About Me</h2>
+                <button class="about-modal-close" id="about-modal-close">&times;</button>
+            </div>
+            <div class="about-modal-body">
+                <div class="about-profile">
+                    <div class="about-avatar">
+                        <div class="avatar-placeholder">
+                            👤
+                        </div>
+                    </div>
+                    <div class="about-info">
+                        <h3 class="about-name">Your Name</h3>
+                        <p class="about-title">Referral Expert & Digital Entrepreneur</p>
+                    </div>
+                </div>
+
+                <div class="about-content">
+                    <div class="about-section">
+                        <h4>🚀 About ReferMax</h4>
+                        <p>Welcome to ReferMax! I created this platform to help people discover and maximize their earnings through India's most rewarding referral programs.</p>
+                    </div>
+
+                    <div class="about-section">
+                        <h4>💡 My Mission</h4>
+                        <p>To democratize access to premium referral opportunities and help everyone build passive income streams through trusted platforms.</p>
+                    </div>
+
+                    <div class="about-section">
+                        <h4>📈 Experience</h4>
+                        <p>With years of experience in digital marketing and referral programs, I've personally tested and curated each program featured on ReferMax.</p>
+                    </div>
+
+                    <div class="about-section">
+                        <h4>🎯 Why Trust Me?</h4>
+                        <ul class="about-list">
+                            <li>✅ Verified all 15+ referral programs personally</li>
+                            <li>✅ Earned over ₹50,000 through referrals</li>
+                            <li>✅ Helped 1000+ people start their referral journey</li>
+                            <li>✅ Regular updates on new opportunities</li>
+                        </ul>
+                    </div>
+
+                    <div class="about-section">
+                        <h4>📞 Get in Touch</h4>
+                        <div class="contact-info">
+                            <p>📧 Email: your.email@example.com</p>
+                            <p>🐦 Twitter: @yourhandle</p>
+                            <p>💼 LinkedIn: /in/yourprofile</p>
+                            <p>📱 Telegram: @yourhandle</p>
+                        </div>
+                    </div>
+
+                    <div class="about-cta">
+                        <p><strong>Ready to start earning?</strong> Browse the programs above and begin your referral journey today!</p>
+                        <button class="about-cta-btn" onclick="closeAboutModal(); document.getElementById('programs').scrollIntoView({behavior: 'smooth'})">
+                            Start Earning Now 🚀
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
