@@ -693,27 +693,6 @@ h1, h2, h3 {
   background: linear-gradient(135deg, var(--color-accent), rgba(230, 129, 97, 0.8));
   color: white;
 }
-/* ← Insert here */
-.coupon-card {
-  position: relative;    /* ensure stacking context */
-}
-.coupon-card-front {
-  backface-visibility: hidden;
-  z-index: 2;
-  position: relative;
-}
-.coupon-card-back {
-  backface-visibility: hidden;
-  z-index: 1;
-  position: relative;
-}
-.coupon-card.flipped .coupon-card-front {
-  z-index: 1;
-}
-.coupon-card.flipped .coupon-card-back {
-  z-index: 2;
-}
-/* New End insertio
 /* Front Side */
 .coupon-front-content {
   display: flex;
